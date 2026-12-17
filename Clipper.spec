@@ -1,0 +1,59 @@
+# -*- mode: python ; coding: utf-8 -*-
+import cv2.data
+
+from PyInstaller.utils.hooks import collect_all
+
+datas = [('app/static', 'app/static'), ('docs', 'docs')]
+binaries = []
+hiddenimports = []
+tmp_ret = collect_all('faster_whisper')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('ctranslate2')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+# Haar-каскады для трекинга лиц: кладём в _internal/cv2/data — там их ждёт cv2.data.haarcascades.
+_haar_dir = cv2.data.haarcascades
+datas += [(_haar_dir + "haarcascade_frontalface_default.xml", "cv2/data")]
+hiddenimports += ['cv2.data']
+
+
+a = Analysis(
+    ['run.py'],
+    pathex=['app'],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name='Clipper',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    console=True,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    name='Clipper',
+)

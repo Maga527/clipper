@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Clipper — короткие клипы из длинных видео</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Clipper, на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-text">
+          <strong>Clipper</strong>
+          <small>короткие клипы из длинных видео</small>
+        </span>
+      </a>
+      <div class="local-badge"><span class="local-dot" aria-hidden="true"></span> Локально · без облака</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Нарезка для Shorts · Reels · TikTok</p>
+          <h1>Длинное видео —<br><span>в короткие клипы.</span></h1>
+          <p class="lead">Загрузите лекцию, стрим или подкаст. Приложение проверит файл и подготовит его к нарезке. Всё считается на вашем компьютере.</p>
+        </div>
+        <div class="hero-steps" aria-label="Как это работает">
+          <div class="hero-step"><span>01</span><p>Загрузите файл</p></div>
+          <div class="hero-step"><span>02</span><p>Дождитесь проверки</p></div>
+          <div class="hero-step"><span>03</span><p>Скачайте клипы</p></div>
+        </div>
+      </section>
+
+      <section class="panel upload-panel" aria-labelledby="upload-title">
+        <div class="panel-head">
+          <div>
+            <p class="section-kicker">Шаг 1</p>
+            <h2 id="upload-title">Загрузить видео</h2>
+          </div>
+          <span class="format-hint">MP4 · MOV · MKV · WEBM · AVI</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Выбрать или перетащить видеофайл">
+          <input id="file-input" type="file" accept="video/*,.mkv,.m4v,.ts,.mts,.m2ts" hidden>
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+            </svg>
+          </div>
+          <p class="drop-title">Перетащите видео сюда</p>
+          <p class="drop-sub">или выберите файл на компьютере</p>
+          <button id="choose-button" class="button button-quiet" type="button">Выбрать файл</button>
+          <p class="drop-limit">До 20 ГиБ · загрузка потоковая, файл не остаётся в памяти</p>
+        </div>
+
+        <div id="selected-card" class="selected-card" hidden>
+          <div class="file-glyph" aria-hidden="true">▶</div>
+          <div class="selected-info">
+            <strong id="selected-name"></strong>
+            <span id="selected-meta"></span>
+          </div>
+          <button id="clear-button" class="icon-button" type="button" aria-label="Убрать выбранный файл">×</button>
+        </div>
+
+        <div id="upload-actions" class="upload-actions" hidden>
+          <button id="upload-button" class="button button-primary" type="button">Загрузить и проверить</button>
+          <span id="upload-note" class="muted">Файл будет сохранён в data/uploads</span>
+        </div>
+
+        <div id="upload-progress" class="upload-progress" hidden>
+          <div class="progress-labels">
+            <span id="upload-status">Загружаем файл…</span>
+            <span id="upload-percent">0%</span>
+          </div>
+          <div class="progress-track"><div id="upload-bar" class="progress-bar"></div></div>
+        </div>
+
+        <p id="upload-error" class="alert" role="alert" hidden></p>
+      </section>
+
+      <section class="videos-section" aria-labelledby="videos-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Библиотека</p>
+            <h2 id="videos-title">Ваши видео <span id="video-count" class="count-badge">0</span></h2>
+          </div>
+          <button id="refresh-button" class="button button-quiet" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>
+            </svg>
+            Обновить
+          </button>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-visual" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h3>Здесь появятся видео</h3>
+          <p>Загрузите первый файл — прогресс проверки будет виден на карточке.</p>
+        </div>
+        <div id="video-grid" class="video-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Clipper 0.1 · этап 1</span>
+      <span>Файлы и метаданные остаются на этом компьютере</span>
+    </footer>
+  </div>
+</body>
+</html>
